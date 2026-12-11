@@ -1,0 +1,210 @@
+{
+  "name": "Sparsh Beauty",
+  "website": "https://sparshbeauty.in",
+  "website_status": "Official website reviewed for this demo build. Package prices are website listings only; appointment availability, service prices and final inclusions must be confirmed directly with Sparsh Beauty.",
+  "facts": [
+    {
+      "key": "identity",
+      "value": "Sparsh Beauty is a beauty parlour in Khar West, Mumbai, offering salon beauty services and selected home beauty services.",
+      "confidence": "verified_on_official_website",
+      "note": "Homepage, About page and Contact page descriptions.",
+      "source_url": "https://sparshbeauty.in/",
+      "source_date": "2026-12-11",
+      "safe_to_state": true,
+      "caveat": "Confirm current services directly with Sparsh Beauty."
+    },
+    {
+      "key": "about",
+      "value": "Sparsh Beauty says it offers beauty and grooming services with personal attention, including skincare, waxing, threading, hair services, makeup and selected beauty treatments, in a clean and comfortable setting.",
+      "confidence": "verified_on_official_website",
+      "note": "About page content, including the stated approach of professional, hygienic, convenient and personalised care.",
+      "source_url": "https://sparshbeauty.in/about/",
+      "source_date": "2026-12-11",
+      "safe_to_state": true,
+      "caveat": "These are the business's own descriptions, not independently verified claims."
+    },
+    {
+      "key": "location",
+      "value": "Shop 41, Janai Mauli Building, Chakki Galli, Ram Mandir Road, Danda, Khar West, Mumbai, Maharashtra 400052.",
+      "confidence": "verified_on_official_website",
+      "note": "Address shown on the website Contact page and footer.",
+      "source_url": "https://sparshbeauty.in/contact/",
+      "source_date": "2026-12-11",
+      "safe_to_state": true,
+      "caveat": "Confirm current address details before visiting."
+    },
+    {
+      "key": "phone",
+      "value": "+91 87798 63338",
+      "confidence": "verified_on_official_website",
+      "note": "Phone number shown on the website Contact page and footer.",
+      "source_url": "https://sparshbeauty.in/contact/",
+      "source_date": "2026-12-11",
+      "safe_to_state": true,
+      "caveat": "This prototype cannot place calls."
+    },
+    {
+      "key": "whatsapp",
+      "value": "https://wa.me/918779863338",
+      "confidence": "verified_on_official_website",
+      "note": "WhatsApp booking link used on the website (api.whatsapp.com/send with phone 918779863338).",
+      "source_url": "https://sparshbeauty.in/contact/",
+      "source_date": "2026-12-11",
+      "safe_to_state": true,
+      "caveat": "This prototype is not connected to WhatsApp and cannot send messages."
+    },
+    {
+      "key": "hours",
+      "value": "The website shows parlour hours in two places: 10 AM to 9 PM on the homepage and contact page, and Monday to Sunday 11:00 to 21:00 in the footer.",
+      "confidence": "verified_on_official_website",
+      "note": "Opening hours are inconsistent across the reviewed website pages.",
+      "source_url": "https://sparshbeauty.in/contact/",
+      "source_date": "2026-12-11",
+      "safe_to_state": true,
+      "caveat": "Because the website lists two different timings, please confirm the exact slot by phone or WhatsApp before visiting."
+    },
+    {
+      "key": "home_hours",
+      "value": "Home beauty service hours are 10 AM to 5 PM.",
+      "confidence": "verified_on_official_website",
+      "note": "Stated on the homepage and Contact page.",
+      "source_url": "https://sparshbeauty.in/contact/",
+      "source_date": "2026-12-11",
+      "safe_to_state": true,
+      "caveat": "Home appointments are subject to availability."
+    },
+    {
+      "key": "services",
+      "value": "Facial, cleanup, waxing, threading, manicure and pedicure, haircut and hair styling, hair colour, hair treatments, and makeup.",
+      "confidence": "verified_on_official_website",
+      "note": "Services page and homepage service list.",
+      "source_url": "https://sparshbeauty.in/services/",
+      "source_date": "2026-12-11",
+      "safe_to_state": true,
+      "caveat": "Exact availability and inclusions must be confirmed directly with Sparsh Beauty."
+    },
+    {
+      "key": "home_service",
+      "value": "Selected services are available at home: facial, cleanup, waxing, threading, manicure and pedicure, and selected makeup appointments. Home service covers nearby Khar West, Santacruz West and Bandra West, focused on customers within approximately 2 km of the parlour.",
+      "confidence": "verified_on_official_website",
+      "note": "Home-service section and FAQ on the homepage and Contact page.",
+      "source_url": "https://sparshbeauty.in/contact/",
+      "source_date": "2026-12-11",
+      "safe_to_state": true,
+      "caveat": "Home appointments are subject to availability and the service area must be confirmed by the team."
+    },
+    {
+      "key": "booking",
+      "value": "Book by phone or WhatsApp with your name, the service you need, your location and your preferred date and time. The team confirms availability. Walk-in customers are accepted during business hours, and appointments are recommended for specific services.",
+      "confidence": "verified_on_official_website",
+      "note": "Contact page booking instructions and FAQ.",
+      "source_url": "https://sparshbeauty.in/contact/",
+      "source_date": "2026-12-11",
+      "safe_to_state": true,
+      "caveat": "This prototype cannot check availability or confirm an appointment."
+    },
+    {
+      "key": "pricing",
+      "value": "The website lists three package prices: Silver Glow Rs. 999, Gold Radiance Rs. 1,999 and Platinum Luxury Rs. 2,999. Individual service prices are not published on the reviewed pages.",
+      "confidence": "verified_on_official_website",
+      "note": "Package section on the homepage; no individual service price list was found.",
+      "source_url": "https://sparshbeauty.in/",
+      "source_date": "2026-12-11",
+      "safe_to_state": true,
+      "caveat": "Package prices are website listings and can change; confirm final price, inclusions and availability directly with Sparsh Beauty."
+    },
+    {
+      "key": "packages_custom",
+      "value": "The Silver, Gold and Platinum packages can be discussed and customized according to requirements and available services.",
+      "confidence": "verified_on_official_website",
+      "note": "FAQ on the Contact page.",
+      "source_url": "https://sparshbeauty.in/contact/",
+      "source_date": "2026-12-11",
+      "safe_to_state": true,
+      "caveat": "Customization and final inclusions must be confirmed directly with the team."
+    },
+    {
+      "key": "consultation",
+      "value": "The About page says the parlour offers free no-obligation consultations.",
+      "confidence": "verified_on_official_website",
+      "note": "About page 'Why Choose Us' section.",
+      "source_url": "https://sparshbeauty.in/about/",
+      "source_date": "2026-12-11",
+      "safe_to_state": true,
+      "caveat": "This is the business's own stated offering; confirm current consultation terms directly."
+    },
+    {
+      "key": "payment",
+      "value": "The website does not publish payment methods, deposit rules or payment terms.",
+      "confidence": "verified_on_official_website",
+      "note": "No payment information found on the reviewed pages.",
+      "source_url": "https://sparshbeauty.in/contact/",
+      "source_date": "2026-12-11",
+      "safe_to_state": true,
+      "caveat": "This prototype cannot take payments. Confirm payment methods directly with Sparsh Beauty."
+    },
+    {
+      "key": "policies",
+      "value": "The website does not publish a cancellation, rescheduling or refund policy.",
+      "confidence": "verified_on_official_website",
+      "note": "No policy page or policy text found on the reviewed pages.",
+      "source_url": "https://sparshbeauty.in/contact/",
+      "source_date": "2026-12-11",
+      "safe_to_state": true,
+      "caveat": "Confirm any cancellation or rescheduling terms directly with Sparsh Beauty before booking."
+    }
+  ],
+  "packages": [
+    {
+      "label": "Silver Glow",
+      "includes": "Cleanup, eyebrow threading, upper-lip threading, face massage and face pack",
+      "where": "Parlour (confirm home-service availability)",
+      "price": "Rs. 999",
+      "confidence": "verified_on_official_website",
+      "note": "Listed on the homepage package section.",
+      "source_url": "https://sparshbeauty.in/",
+      "source_date": "2026-12-11",
+      "safe_to_state": true,
+      "caveat": "Website listing only. Confirm final price, inclusions and availability with Sparsh Beauty."
+    },
+    {
+      "label": "Gold Radiance",
+      "includes": "Premium facial, cleanup, full-arm waxing, eyebrow and upper-lip threading, and a relaxing head massage",
+      "where": "Parlour (confirm home-service availability)",
+      "price": "Rs. 1,999",
+      "confidence": "verified_on_official_website",
+      "note": "Listed on the homepage package section.",
+      "source_url": "https://sparshbeauty.in/",
+      "source_date": "2026-12-11",
+      "safe_to_state": true,
+      "caveat": "Website listing only. Confirm final price, inclusions and availability with Sparsh Beauty."
+    },
+    {
+      "label": "Platinum Luxury",
+      "includes": "Luxury facial, cleanup, full-arm waxing, full-leg waxing, eyebrow and upper-lip threading, manicure, pedicure and a relaxing massage",
+      "where": "Parlour (confirm home-service availability)",
+      "price": "Rs. 2,999",
+      "confidence": "verified_on_official_website",
+      "note": "Listed on the homepage package section.",
+      "source_url": "https://sparshbeauty.in/",
+      "source_date": "2026-12-11",
+      "safe_to_state": true,
+      "caveat": "Website listing only. Confirm final price, inclusions and availability with Sparsh Beauty."
+    }
+  ],
+  "promotions": [],
+  "unknown_topics": [
+    "individual service prices",
+    "live appointment availability",
+    "product brands used",
+    "staff qualifications and years of experience",
+    "allergy or medical advice",
+    "cancellation, rescheduling and refund policy",
+    "payment methods and deposit terms",
+    "current offers or discounts",
+    "home-service availability outside the listed areas",
+    "bridal or occasion package details",
+    "hygiene certifications",
+    "human handoff"
+  ]
+}

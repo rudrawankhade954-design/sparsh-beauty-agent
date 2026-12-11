@@ -1,0 +1,25 @@
+﻿services:
+  - type: web
+    name: sparsh-beauty-agent
+    runtime: python
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    # Never deploy automatically. Every release needs an explicit human action.
+    autoDeploy: false
+    buildCommand: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+    startCommand: python -m uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: AI_PROVIDER_MODE
+        value: auto
+      - key: TIMEZONE
+        value: Asia/Kolkata
+      - key: WHATSAPP_ENABLED
+        value: "false"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+

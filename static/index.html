@@ -1,0 +1,55 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sparsh Beauty AI Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="chat-card">
+      <header class="chat-header">
+        <div class="avatar" aria-hidden="true">SB</div>
+        <div class="header-copy">
+          <h1>Sparsh Beauty AI Assistant</h1>
+          <p id="status">Connecting…</p>
+        </div>
+        <span class="prototype-badge">Prototype demonstration</span>
+        <button id="newConversation" class="ghost-button" type="button" title="Start a fresh conversation">
+          New chat
+        </button>
+      </header>
+
+      <div class="notice">
+        <p class="prototype-notice">Demonstration only. Not connected to Sparsh Beauty's live WhatsApp, booking or payment systems.</p>
+        <p id="providerModeNotice" class="provider-mode-notice" hidden></p>
+      </div>
+
+      <div id="messages" class="messages" role="log" aria-live="polite"></div>
+
+      <form class="composer" onsubmit="return false;">
+        <input
+          id="messageInput"
+          type="text"
+          autocomplete="off"
+          placeholder="Ask about a service, package or beauty question"
+          aria-label="Message"
+        >
+        <button id="sendButton" type="button">Send</button>
+      </form>
+
+      <p class="footnote">
+        This is a temporary in-memory chat: no conversation is written to disk. Website
+        references are shown for discussion only; current prices, departures,
+        inclusions, availability and bookings are not confirmed here.
+      </p>
+    </section>
+  </main>
+
+  <script src="/static/config.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
+
+
