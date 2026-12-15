@@ -111,3 +111,29 @@ not silently fall back to mock once a key is present and valid.
 3. Choose **Redeploy**.
 
 No database or disk state needs restoring because none is used.
+
+## Groq free-tier limits and reply behaviour
+
+The demo uses the shared server-side Groq key. Groq's free plan changed on
+14 December 2026 to **10 requests/minute, 100 requests/day, 8,000 tokens/minute
+and 200,000 tokens/day per organisation**. Every demo agent that uses the same
+key shares that single allowance.
+
+How the agent behaves when a limit is reached:
+
+- **Per-minute token limit (HTTP 429 with a short `retry-after`)**: the provider
+  waits for the window to reset (up to 20 seconds per attempt, three attempts in
+  total) and then answers normally. The reply is slower, not lost.
+- **Daily request limit (reset hours away)**: the provider stops immediately and
+  returns an honest message. The browser shows "The assistant has reached its AI
+  usage limit for now." No mock answer is substituted.
+- Prompt size and conversation memory are bounded so one reply uses roughly
+  2,000-3,500 prompt tokens, and `reasoning_effort` is `low` so completion tokens
+  stay small.
+- `GROQ_MAX_ATTEMPTS` (1-4) controls how many total attempts a single reply may
+  make. The default is 3.
+
+A full demo day across all ten agents needs a Groq **Developer plan** key
+(1,000 requests/minute and 500,000 requests/day) or a separate organisation key
+per agent. One shared free key supports roughly 100 customer messages per day in
+total.

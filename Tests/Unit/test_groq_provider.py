@@ -189,7 +189,7 @@ def test_rate_limit_is_retried_bounded_then_reported() -> None:
         ask(provider)
 
     assert len(calls) == 2
-    assert sleeps == [0.4]
+    assert sleeps == [2.0]
     assert calls[0]["headers"]["Authorization"] == "Bearer " + TEST_KEY
 
 
@@ -442,3 +442,48 @@ def test_conversation_state_remains_in_memory_only_after_groq_interaction() -> N
     assert list(PROJECT_ROOT.rglob("*.db")) == []
     assert list(PROJECT_ROOT.rglob("*transcript*")) == []
     assert list(PROJECT_ROOT.rglob("*backup*")) == []
+
+def test_per_minute_rate_limit_waits_for_the_reset_then_recovers() -> None:
+    sleeps: list[float] = []
+    calls: list[int] = []
+
+    def transport(url, headers, payload, timeout):
+        calls.append(1)
+        if len(calls) == 1:
+            return 429, b"", {"retry-after": "7.6"}
+        body = json.dumps({"choices": [{"message": {"content": "Happy to help."}}]})
+        return 200, body.encode("utf-8"), {}
+
+    provider = GroqAIProvider(
+        api_key=TEST_KEY,
+        model=TEST_MODEL,
+        transport=transport,
+        max_attempts=3,
+        sleep_func=sleeps.append,
+    )
+
+    assert ask(provider) == "Happy to help."
+    assert len(calls) == 2
+    assert sleeps and sleeps[0] >= 7.6
+
+
+def test_exhausted_daily_quota_fails_fast_without_waiting_hours() -> None:
+    sleeps: list[float] = []
+    calls: list[int] = []
+
+    def transport(url, headers, payload, timeout):
+        calls.append(1)
+        return 429, b"", {"x-ratelimit-reset-requests": "4h19m12s"}
+
+    provider = GroqAIProvider(
+        api_key=TEST_KEY,
+        model=TEST_MODEL,
+        transport=transport,
+        max_attempts=4,
+        sleep_func=sleeps.append,
+    )
+
+    with pytest.raises(RateLimitError):
+        ask(provider)
+    assert len(calls) == 1
+    assert sleeps == []

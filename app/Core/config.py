@@ -116,7 +116,7 @@ class Settings:
         default_factory=lambda: _env_float("GROQ_TIMEOUT_SECONDS", 15.0, 1.0, 60.0)
     )
     groq_max_attempts: int = field(
-        default_factory=lambda: _env_int("GROQ_MAX_ATTEMPTS", 2, 1, 3)
+        default_factory=lambda: _env_int("GROQ_MAX_ATTEMPTS", 3, 1, 4)
     )
 
     @property

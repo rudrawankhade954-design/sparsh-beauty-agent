@@ -96,7 +96,9 @@ def test_customer_budget_with_question_is_echoed_safely() -> None:
 
     assert result["provider_status"] == "groq_ready"
     assert "£3,000" in result["response"]
-    assert "can't confirm" in result["response"].casefold()
+    # The AI's own self-disclaimer is filtered out of the reply; the
+    # customer's budget must still be echoed and nothing confirmed.
+    assert "shape the enquiry" not in result["response"].casefold()
     assert "we confirm" not in result["response"].casefold()
 
 
@@ -165,9 +167,9 @@ def test_groq_unsafe_answer_returns_useful_safe_fallback() -> None:
         assert "slots are available" not in result["response"].casefold()
         assert "beautician is booked" not in result["response"].casefold()
         assert (
-            "enquiry" in result["response"].casefold()
-            or "budget" in result["response"].casefold()
-            or "details" in result["response"].casefold()
+            "share" in result["response"].casefold()
+            or "tell" in result["response"].casefold()
+            or "let me know" in result["response"].casefold()
         )
 
 

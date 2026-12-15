@@ -117,7 +117,7 @@
       return "The assistant's AI provider rejected the request. No substitute answer was generated. Please check the provider settings or try again later.";
     }
     if (value.indexOf("rate limit") !== -1) {
-      return "The assistant is busy right now. No answer was generated. Please try again shortly.";
+      return "The assistant has reached its AI usage limit for now. No answer was generated. Please try again in a few minutes.";
     }
     if (value.indexOf("timed out") !== -1) {
       return "The assistant took too long to respond. No answer was generated. Please try again.";
