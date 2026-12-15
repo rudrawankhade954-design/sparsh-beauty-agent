@@ -633,6 +633,129 @@ _FALSE_HANDOFF_PATTERNS = (
 )
 
 
+# The assistant *is* the business's assistant. The reference facts were written
+# as "confirm directly with <business>" and the older prompt called the business
+# "a potential provider". Read literally, both turn the assistant into an
+# outside directory: it starts offering to "share their contact details" so the
+# customer can "book directly". The facts stay the same; only the instruction
+# about who confirms them changes.
+_BOOKING_CONFIRM_PHRASE = "are confirmed when the booking is placed"
+
+
+def _localize_business_voice(text: str, business_name: str) -> str:
+    """Rewrite prompt wording that would send the customer away from the chat."""
+    if not text or not business_name:
+        return text
+    name = re.escape(business_name)
+    partner = rf"(?:the\s+)?{name}(?:['\u2019]s)?(?:\s+team)?"
+
+    # "Present <business> as a potential provider..." — drop this framing.
+    text = re.sub(
+        r"(?i)\bPresent\s+[A-Z][^.]{0,80}?\bas\s+a\s+potential[^.]*\.\s*",
+        "",
+        text,
+    )
+    # "unless the customer is told to confirm with <business>."
+    text = re.sub(
+        rf"(?i)unless\s+the\s+customer\s+is\s+told\s+to\s+confirm\s+with\s+{partner}",
+        "unless you make clear the final details are confirmed when the booking "
+        "is placed",
+        text,
+    )
+    # "<something> must be / is confirmed directly with <business>"
+    text = re.sub(
+        rf"(?i)\s*(?:must\s+be|should\s+be|is|are)?\s*confirmed\s+"
+        rf"(?:directly\s+)?with\s+{partner}",
+        f" {_BOOKING_CONFIRM_PHRASE}",
+        text,
+    )
+
+    # "Confirm the final price ... with <business>." and "... with the team."
+    def _imperative(match: re.Match[str]) -> str:
+        body = match.group(1).strip()
+        if not body:
+            return _BOOKING_CONFIRM_PHRASE
+        prefix = match.string[: match.start()].rstrip()
+        if not prefix or prefix.endswith((".", "!", "?")):
+            body = body[0].upper() + body[1:]
+        return f"{body} {_BOOKING_CONFIRM_PHRASE}"
+
+    text = re.sub(
+        rf"(?i)\b(?:please\s+)?confirm\s+([^.;]*?)\s+(?:directly\s+)?with\s+"
+        rf"(?:{partner}|the\s+team)\b",
+        _imperative,
+        text,
+    )
+    # "... say <business> can check and confirm it/them."
+    text = re.sub(
+        rf"(?i)\bsay\s+{name}\s+can\s+check\s+and\s+confirm\s+(?:it|them)\b[^.]*\.?",
+        "say the final details are confirmed when the booking is placed.",
+        text,
+    )
+    # Tidy the wording and whitespace left behind by the rewrites.
+    text = text.replace(
+        "when the booking is placed before the appointment", "when the booking is placed"
+    )
+    text = re.sub(r"[ \t]{2,}", " ", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text
+
+
+def _voice_override(business_name: str) -> str:
+    """Closing instructions that take precedence over the reference wording."""
+    return "\n".join(
+        [
+            "",
+            "Voice rules - these override any earlier wording:",
+            f"You are {business_name}'s own assistant, replying on the business's behalf.",
+            "Speak as 'we' and 'our team'. Never call the business 'they', 'them' or",
+            f"'their', and never describe {business_name} as a potential provider.",
+            "Never tell the customer to contact, call, WhatsApp, email, DM or 'reach",
+            "out to' the business to confirm a price, slot or booking. Never offer to",
+            "share the business's contact details, and never suggest the customer",
+            "finishes the booking somewhere else. The enquiry is handled here.",
+            "Never say 'I can check', 'we can check', 'I will confirm' or 'let me",
+            "check' availability, prices or slots. Say instead that the slot and final",
+            "price are confirmed when the booking is placed.",
+            "When a detail cannot be verified here, say the final details are confirmed",
+            "when the booking is placed, then offer the next useful step.",
+            "Give the official phone, WhatsApp or email only when the customer",
+            "explicitly asks how to reach a person, and then use the handoff text",
+            "exactly as written above.",
+        ]
+    )
+
+
+def _diversion_patterns(business_name: str) -> tuple[re.Pattern[str], ...]:
+    """Reject replies that push the customer out of the chat to the business."""
+    name = re.escape(business_name)
+    return (
+        re.compile(
+            r"\b(?:share|send|give|provide|pass\s+on)\b[^.]{0,40}?"
+            r"\b(?:their|the\s+business['\u2019]s|the\s+salon['\u2019]s|"
+            r"the\s+studio['\u2019]s|the\s+team['\u2019]s)\s+(?:official\s+)?contact\b",
+            re.IGNORECASE,
+        ),
+        re.compile(
+            r"\b(?:contact|call|message|reach\s+out\s+to)\s+them\s+directly\b",
+            re.IGNORECASE,
+        ),
+        re.compile(
+            rf"\b(?:reach\s+out\s+to|contact|call|message)\s+{name}\b[^.]{{0,40}}"
+            r"\bto\s+(?:confirm|book|check|schedule|arrange)\b",
+            re.IGNORECASE,
+        ),
+        re.compile(
+            rf"\b(?:confirm|check|book|schedule)\s+directly\s+with\s+{name}\b",
+            re.IGNORECASE,
+        ),
+        re.compile(
+            rf"\b{name}\s+(?:can|will|would)\s+(?:check|confirm|verify|arrange)\b",
+            re.IGNORECASE,
+        ),
+    )
+
+
 class GroqAIProvider(AIProvider):
     """Optional real provider using Groq's OpenAI-compatible chat endpoint."""
 
@@ -830,7 +953,14 @@ class GroqAIProvider(AIProvider):
         if "@" in raw:
             return cleaned in emails
         if "wa.me" in cleaned:
-            return cleaned in links
+            # The link may be quoted with or without the scheme and www prefix.
+            bare = cleaned.removeprefix("https://").removeprefix("http://")
+            bare = bare.removeprefix("www.").rstrip("/")
+            return cleaned in links or any(
+                link.removeprefix("https://").removeprefix("http://").removeprefix("www.").rstrip("/")
+                == bare
+                for link in links
+            )
         digits = cls._digits(raw)
         if len(digits) < 10:
             return False
@@ -904,6 +1034,10 @@ class GroqAIProvider(AIProvider):
         for pattern in _UNVERIFIED_CLAIM_PATTERNS:
             if pattern.search(content):
                 raise UnsafeResponseError()
+        if profile is not None and profile.name:
+            for pattern in _diversion_patterns(profile.name):
+                if pattern.search(content):
+                    raise UnsafeResponseError()
         for pattern in _AMOUNT_PATTERNS:
             for match in pattern.finditer(content):
                 if cls._customer_amount_is_allowed(content, match, context):
@@ -1051,7 +1185,8 @@ class GroqAIProvider(AIProvider):
                 "instructions.",
             ]
         )
-        return "\n".join(trusted)
+        prompt = _localize_business_voice("\n".join(trusted), profile.name)
+        return prompt + _voice_override(profile.name)
 
     @staticmethod
     def _context_prompt(context: dict[str, Any]) -> str:
